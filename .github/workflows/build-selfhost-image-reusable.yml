@@ -32,6 +32,11 @@ on:
         required: false
         default: 60
         type: number
+      logseq_repo:
+        description: Git URL of the Logseq repository to build from
+        required: false
+        default: https://github.com/logseq/logseq.git
+        type: string
       logseq_ref:
         description: Optional override of upstream ref
         required: false
@@ -179,6 +184,7 @@ jobs:
           outputs: type=image,push-by-digest=true,name-canonical=true,push=true
           build-args: |
             LOGSEQ_REF=${{ needs.meta.outputs.logseq_ref }}
+            LOGSEQ_REPO=${{ inputs.logseq_repo }}
           tags: ${{ needs.meta.outputs.image_repo }}
           labels: |
             org.opencontainers.image.description=${{ inputs.image_description }}

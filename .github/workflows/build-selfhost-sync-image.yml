@@ -3,6 +3,10 @@ name: build-selfhost-sync-image
 on:
   workflow_dispatch:
     inputs:
+      logseq_repo:
+        description: Git URL of the Logseq repository (the fork carries our patch branch)
+        required: false
+        default: https://github.com/hugoideler/logseq.git
       logseq_ref:
         description: Upstream Logseq ref (branch, tag, or commit SHA)
         required: false
@@ -27,6 +31,7 @@ jobs:
       default_logseq_ref: master
       cache_scope: logseq-selfhost-sync
       build_timeout_minutes: 60
+      logseq_repo: ${{ github.event.inputs.logseq_repo || 'https://github.com/hugoideler/logseq.git' }}
       logseq_ref: ${{ github.event.inputs.logseq_ref || '' }}
       image_tag: ${{ github.event.inputs.image_tag || '' }}
     secrets: inherit
